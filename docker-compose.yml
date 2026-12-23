@@ -1,0 +1,252 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudops-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cloudops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cloudops_local_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-ai_cloudops}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cloudops} -d ${POSTGRES_DB:-ai_cloudops}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  db-seed:
+    build:
+      context: .
+      dockerfile: backend/auth-service/Dockerfile
+    container_name: cloudops-db-seed
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cloudops}:${POSTGRES_PASSWORD:-cloudops_local_dev_password}@postgres:5432/${POSTGRES_DB:-ai_cloudops}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-secret-change-in-production-cloudblitz-2026}
+    volumes:
+      - ./database/seed:/app/seed:ro
+    command: ["python", "/app/seed/seed_data.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: backend/auth-service/Dockerfile
+    container_name: cloudops-auth-service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cloudops}:${POSTGRES_PASSWORD:-cloudops_local_dev_password}@postgres:5432/${POSTGRES_DB:-ai_cloudops}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-secret-change-in-production-cloudblitz-2026}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      db-seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  resource-collector:
+    build:
+      context: .
+      dockerfile: backend/resource-collector/Dockerfile
+    container_name: cloudops-resource-collector
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cloudops}:${POSTGRES_PASSWORD:-cloudops_local_dev_password}@postgres:5432/${POSTGRES_DB:-ai_cloudops}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-secret-change-in-production-cloudblitz-2026}
+      IDLE_CPU_THRESHOLD: ${IDLE_CPU_THRESHOLD:-10.0}
+      AWS_INTEGRATION_ENABLED: ${AWS_INTEGRATION_ENABLED:-false}
+      AWS_REGION: ${AWS_REGION:-ap-south-1}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      db-seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cost-analysis:
+    build:
+      context: .
+      dockerfile: backend/cost-analysis/Dockerfile
+    container_name: cloudops-cost-analysis
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cloudops}:${POSTGRES_PASSWORD:-cloudops_local_dev_password}@postgres:5432/${POSTGRES_DB:-ai_cloudops}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-secret-change-in-production-cloudblitz-2026}
+      IDLE_CPU_THRESHOLD: ${IDLE_CPU_THRESHOLD:-10.0}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "8003:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-intelligence:
+    build:
+      context: .
+      dockerfile: backend/ai-intelligence/Dockerfile
+    container_name: cloudops-ai-intelligence
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cloudops}:${POSTGRES_PASSWORD:-cloudops_local_dev_password}@postgres:5432/${POSTGRES_DB:-ai_cloudops}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-secret-change-in-production-cloudblitz-2026}
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      CPU_ALERT_THRESHOLD: ${CPU_ALERT_THRESHOLD:-80.0}
+      IDLE_CPU_THRESHOLD: ${IDLE_CPU_THRESHOLD:-10.0}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "8004:8004"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  monitoring-alerts:
+    build:
+      context: .
+      dockerfile: backend/monitoring-alerts/Dockerfile
+    container_name: cloudops-monitoring-alerts
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cloudops}:${POSTGRES_PASSWORD:-cloudops_local_dev_password}@postgres:5432/${POSTGRES_DB:-ai_cloudops}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-secret-change-in-production-cloudblitz-2026}
+      CPU_ALERT_THRESHOLD: ${CPU_ALERT_THRESHOLD:-80.0}
+      MEMORY_ALERT_THRESHOLD: ${MEMORY_ALERT_THRESHOLD:-85.0}
+      DISK_ALERT_THRESHOLD: ${DISK_ALERT_THRESHOLD:-85.0}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "8005:8005"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8005/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  reporting-service:
+    build:
+      context: .
+      dockerfile: backend/reporting-service/Dockerfile
+    container_name: cloudops-reporting-service
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cloudops}:${POSTGRES_PASSWORD:-cloudops_local_dev_password}@postgres:5432/${POSTGRES_DB:-ai_cloudops}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-secret-change-in-production-cloudblitz-2026}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "8006:8006"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8006/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: backend/api-gateway/Dockerfile
+    container_name: cloudops-api-gateway
+    environment:
+      APP_MODE: ${APP_MODE:-local_student}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      AWS_INTEGRATION_ENABLED: ${AWS_INTEGRATION_ENABLED:-false}
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      CPU_ALERT_THRESHOLD: ${CPU_ALERT_THRESHOLD:-80.0}
+      MEMORY_ALERT_THRESHOLD: ${MEMORY_ALERT_THRESHOLD:-85.0}
+      DISK_ALERT_THRESHOLD: ${DISK_ALERT_THRESHOLD:-85.0}
+      IDLE_CPU_THRESHOLD: ${IDLE_CPU_THRESHOLD:-10.0}
+      AUTH_SERVICE_URL: http://auth-service:8001
+      RESOURCE_COLLECTOR_URL: http://resource-collector:8002
+      COST_ANALYSIS_URL: http://cost-analysis:8003
+      AI_INTELLIGENCE_URL: http://ai-intelligence:8004
+      MONITORING_ALERTS_URL: http://monitoring-alerts:8005
+      REPORTING_SERVICE_URL: http://reporting-service:8006
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - auth-service
+      - resource-collector
+      - cost-analysis
+      - ai-intelligence
+      - monitoring-alerts
+      - reporting-service
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+    container_name: cloudops-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: cloudops-prometheus
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: cloudops-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-cloudops_admin}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  postgres_data:
+  prometheus_data:
+  grafana_data:

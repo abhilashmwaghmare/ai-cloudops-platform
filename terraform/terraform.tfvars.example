@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (gitignored) and replace with your own values.
+# IMPORTANT: Verify your AWS account's actual Free Tier eligibility before applying!
+aws_region       = "ap-south-1"
+project_name     = "cloudblitz-ai-cloudops"
+instance_type    = "t3.micro"
+key_name         = "your-existing-keypair-name"
+allowed_ssh_cidr = "YOUR_PUBLIC_IP/32"
