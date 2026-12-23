@@ -20,6 +20,52 @@ A placement-ready, industry-oriented full-stack **Cloud & DevOps** project built
 
 ---
 
+## System Architecture
+
+![CloudBlitz AI CloudOps System Architecture](docs/images/architecture_diagram.svg)
+
+---
+
+## Dashboard UI Preview
+
+![CloudBlitz AI CloudOps Dashboard UI Preview](docs/images/dashboard_ui_preview.svg)
+
+### All 11 Included Frontend Pages
+1. **Login & Registration** (`/login`) – Orange-branded split screen with demo accounts & JWT auth
+2. **Main Dashboard** (`/`) – 6 KPI cards, CPU vs Memory bar chart, 6-month cost trend area chart, alerts & AI cards
+3. **Cloud Resource Inventory** (`/resources`) – Search, environment & type filters, Add/Delete, Simulated Collect & AWS Sync
+4. **Infrastructure Monitoring** (`/monitoring`) – Resource time-series line charts & health matrix
+5. **Cloud Cost Analysis** (`/costs`) – Estimated spend breakdown, environment pie chart, idle table & Log Optimization form
+6. **AI Recommendations** (`/recommendations`) – Run AI Analysis, Accept/Dismiss workflow, engine badge
+7. **AI Cloud Assistant** (`/assistant`) – Natural-language Q&A with quick FinOps prompts
+8. **Alerts & Incident History** (`/alerts`) – Threshold evaluation, Acknowledge & Resolve workflow
+9. **Reports & Analytics** (`/reports`) – Daily/monthly report generation & CSV export
+10. **User Management** (`/users`) – RBAC role assignment & audit trail
+11. **Settings & System Health** (`/settings`) – Profile update, active mode & live microservice health grid
+
+---
+
+## UI Design System & Brand Color Palette
+
+![CloudBlitz AI CloudOps Color Palette](docs/images/color_palette.svg)
+
+| Token | Hex | Usage |
+|---|---|---|
+| `brand-50` | `#fff7ed` | Active nav background, light orange callouts |
+| `brand-100` | `#ffedd5` | Mode badges, soft highlights |
+| `brand-500` | `#f97316` | CPU chart bars, focus rings, icons |
+| `brand-600` | `#ea580c` | Primary buttons, area chart line, brand logo |
+| `brand-700` | `#c2410c` | Button hover, active nav text |
+| `slate-900` | `#0f172a` | Primary text (light mode) / card surfaces (dark mode) |
+| `emerald-500` | `#10b981` | Savings, healthy status |
+| `blue-500` | `#3b82f6` | Memory utilization, info badges |
+| `violet-500` | `#8b5cf6` | AI engine badges |
+| `red-600` | `#dc2626` | Critical alerts |
+
+Typography: **Inter** (system sans-serif fallback) with full **Light & Dark Mode** toggle stored in `localStorage`.
+
+---
+
 ## Quick Start (Mode A – Local Student Mode, Zero Cloud Cost)
 
 ### Prerequisites

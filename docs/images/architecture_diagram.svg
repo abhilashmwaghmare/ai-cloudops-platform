@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="#f8fafc" rx="16"/>
+  <rect x="0" y="0" width="1200" height="84" fill="url(#darkGrad)" rx="16"/>
+  <rect x="0" y="68" width="1200" height="16" fill="url(#darkGrad)"/>
+
+  <!-- Header -->
+  <rect x="34" y="20" width="44" height="44" rx="10" fill="url(#brandGrad)"/>
+  <path d="M64 46a6 6 0 0 0-.6-11.97A8 8 0 0 0 50 37a5 5 0 0 0 .5 9.97H64z" fill="#fff"/>
+  <text x="92" y="40" fill="#ffffff" font-size="22" font-weight="700">CloudBlitz AI CloudOps – System Architecture</text>
+  <text x="92" y="60" fill="#fdba74" font-size="13" font-weight="500">Powered By Greamio Technologies Pvt. Ltd. · Microservices, AI, Observability &amp; IaC</text>
+
+  <!-- Layer 1: Browser + Frontend -->
+  <g filter="url(#shadow)">
+    <rect x="405" y="114" width="390" height="68" rx="12" fill="#ffffff" stroke="#f97316" stroke-width="2"/>
+    <rect x="405" y="114" width="8" height="68" rx="4" fill="#f97316"/>
+    <text x="600" y="143" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700">React + Vite + Tailwind Frontend</text>
+    <text x="600" y="165" text-anchor="middle" fill="#64748b" font-size="12">11 Pages · Recharts · Axios · Light/Dark Mode (Ports 5173 / 3000)</text>
+  </g>
+
+  <!-- Arrow FE -> GW -->
+  <line x1="600" y1="182" x2="600" y2="218" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="614" y="188" width="128" height="22" rx="11" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="678" y="203" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="600">REST API + JWT Token</text>
+
+  <!-- Layer 2: API Gateway -->
+  <g filter="url(#shadow)">
+    <rect x="370" y="220" width="460" height="62" rx="12" fill="url(#brandGrad)"/>
+    <text x="600" y="247" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">FastAPI API Gateway (Port 8000)</text>
+    <text x="600" y="267" text-anchor="middle" fill="#ffedd5" font-size="12">Central Routing · CORS · Health Aggregation · Prometheus /metrics</text>
+  </g>
+
+  <!-- Fan-out container -->
+  <rect x="42" y="316" width="1116" height="142" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="60" y="338" fill="#64748b" font-size="12" font-weight="700" letter-spacing="0.5">SIX INDEPENDENT FASTAPI MICROSERVICES</text>
+
+  <!-- Arrows GW -> 6 services -->
+  <path d="M600 282 L600 302 M138 302 L1062 302" stroke="#ea580c" stroke-width="2"/>
+  <line x1="138" y1="302" x2="138" y2="352" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="322" y1="302" x2="322" y2="352" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="507" y1="302" x2="507" y2="352" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="692" y1="302" x2="692" y2="352" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="877" y1="302" x2="877" y2="352" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1062" y1="302" x2="1062" y2="352" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 6 Service Boxes -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="354" width="156" height="86" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="138" y="378" text-anchor="middle" fill="#c2410c" font-size="13" font-weight="700">1. Auth Service</text>
+    <text x="138" y="396" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Port :8001</text>
+    <text x="138" y="414" text-anchor="middle" fill="#64748b" font-size="10">JWT · RBAC · Users</text>
+    <text x="138" y="428" text-anchor="middle" fill="#64748b" font-size="10">Audit Logs</text>
+
+    <rect x="244" y="354" width="156" height="86" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="322" y="378" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">2. Resource Collector</text>
+    <text x="322" y="396" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Port :8002</text>
+    <text x="322" y="414" text-anchor="middle" fill="#64748b" font-size="10">CPU · RAM · Disk</text>
+    <text x="322" y="428" text-anchor="middle" fill="#64748b" font-size="10">Sim + AWS EC2</text>
+
+    <rect x="429" y="354" width="156" height="86" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="507" y="378" text-anchor="middle" fill="#047857" font-size="13" font-weight="700">3. Cost Analysis</text>
+    <text x="507" y="396" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Port :8003</text>
+    <text x="507" y="414" text-anchor="middle" fill="#64748b" font-size="10">Idle Detection</text>
+    <text x="507" y="428" text-anchor="middle" fill="#64748b" font-size="10">Est. Spend &amp; Savings</text>
+
+    <rect x="614" y="354" width="156" height="86" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="692" y="378" text-anchor="middle" fill="#6d28d9" font-size="13" font-weight="700">4. AI Intelligence</text>
+    <text x="692" y="396" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Port :8004</text>
+    <text x="692" y="414" text-anchor="middle" fill="#64748b" font-size="10">Ollama Local LLM</text>
+    <text x="692" y="428" text-anchor="middle" fill="#64748b" font-size="10">+ Rule Fallback</text>
+
+    <rect x="799" y="354" width="156" height="86" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="877" y="378" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="700">5. Monitoring &amp; Alerts</text>
+    <text x="877" y="396" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Port :8005</text>
+    <text x="877" y="414" text-anchor="middle" fill="#64748b" font-size="10">Threshold Rules</text>
+    <text x="877" y="428" text-anchor="middle" fill="#64748b" font-size="10">Incidents · Metrics</text>
+
+    <rect x="984" y="354" width="156" height="86" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="1062" y="378" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="700">6. Reporting Service</text>
+    <text x="1062" y="396" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Port :8006</text>
+    <text x="1062" y="414" text-anchor="middle" fill="#64748b" font-size="10">Daily / Monthly</text>
+    <text x="1062" y="428" text-anchor="middle" fill="#64748b" font-size="10">CSV Export</text>
+  </g>
+
+  <!-- Connections to DB -->
+  <path d="M138 440 L138 486 M322 440 L322 486 M507 440 L507 486 M692 440 L692 486 M877 440 L877 486 M1062 440 L1062 486 M138 486 L1062 486" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="600" y1="486" x2="600" y2="512" stroke="#64748b" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+  <!-- Layer 4: External Integrations + DB -->
+  <g filter="url(#shadow)">
+    <!-- Optional AWS -->
+    <rect x="60" y="516" width="280" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="200" y="546" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">AWS EC2 / IAM (Optional)</text>
+    <text x="200" y="566" text-anchor="middle" fill="#64748b" font-size="11">Mode B · Read-Only Discovery</text>
+    <text x="200" y="583" text-anchor="middle" fill="#ea580c" font-size="10" font-weight="600">Disabled by default in Local Mode</text>
+
+    <!-- PostgreSQL DB -->
+    <rect x="395" y="514" width="410" height="88" rx="14" fill="url(#darkGrad)"/>
+    <text x="600" y="546" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">PostgreSQL 16 Database (:5432)</text>
+    <text x="600" y="567" text-anchor="middle" fill="#cbd5e1" font-size="11">10 Normalized Tables · SQLAlchemy ORM · Alembic Migrations</text>
+    <text x="600" y="585" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="600">Local No-Docker Fallback: SQLite (local_dev.db)</text>
+
+    <!-- Ollama AI -->
+    <rect x="860" y="516" width="280" height="84" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="1000" y="546" text-anchor="middle" fill="#5b21b6" font-size="14" font-weight="700">Ollama Local LLM (:11434)</text>
+    <text x="1000" y="566" text-anchor="middle" fill="#64748b" font-size="11">Model: llama3.2:3b (Free &amp; Local)</text>
+    <text x="1000" y="583" text-anchor="middle" fill="#047857" font-size="10" font-weight="600">Auto Rule-Based Fallback</text>
+  </g>
+
+  <!-- Observability & DevOps Bottom Bar -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="628" width="1080" height="66" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="80" y="644" width="190" height="34" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="175" y="665" text-anchor="middle" fill="#c2410c" font-size="12" font-weight="700">Prometheus (:9090)</text>
+
+    <line x1="270" y1="661" x2="310" y2="661" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="314" y="644" width="190" height="34" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="409" y="665" text-anchor="middle" fill="#c2410c" font-size="12" font-weight="700">Grafana (:3001)</text>
+
+    <rect x="536" y="644" width="190" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="631" y="665" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Docker Compose</text>
+
+    <rect x="742" y="644" width="190" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="837" y="665" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">GitHub Actions + Trivy</text>
+
+    <rect x="948" y="644" width="172" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="1034" y="665" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Terraform (IaC)</text>
+  </g>
+</svg>
