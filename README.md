@@ -45,27 +45,6 @@ A placement-ready, industry-oriented full-stack **Cloud & DevOps** project built
 
 ---
 
-## UI Design System & Brand Color Palette
-
-![CloudBlitz AI CloudOps Color Palette](docs/images/color_palette.svg)
-
-| Token | Hex | Usage |
-|---|---|---|
-| `brand-50` | `#fff7ed` | Active nav background, light orange callouts |
-| `brand-100` | `#ffedd5` | Mode badges, soft highlights |
-| `brand-500` | `#f97316` | CPU chart bars, focus rings, icons |
-| `brand-600` | `#ea580c` | Primary buttons, area chart line, brand logo |
-| `brand-700` | `#c2410c` | Button hover, active nav text |
-| `slate-900` | `#0f172a` | Primary text (light mode) / card surfaces (dark mode) |
-| `emerald-500` | `#10b981` | Savings, healthy status |
-| `blue-500` | `#3b82f6` | Memory utilization, info badges |
-| `violet-500` | `#8b5cf6` | AI engine badges |
-| `red-600` | `#dc2626` | Critical alerts |
-
-Typography: **Inter** (system sans-serif fallback) with full **Light & Dark Mode** toggle stored in `localStorage`.
-
----
-
 ## Quick Start (Mode A – Local Student Mode, Zero Cloud Cost)
 
 ### Prerequisites
